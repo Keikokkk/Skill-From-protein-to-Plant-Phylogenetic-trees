@@ -1,0 +1,53 @@
+name: plant_phylo
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # Python runtime & data stack
+  - python=3.11
+  - biopython>=1.83
+  - pandas>=2.1
+  - numpy>=1.26
+  - requests>=2.31
+  - openpyxl>=3.1
+  - pyyaml>=6.0
+  - jinja2>=3.1
+  - pillow>=10.0
+
+  # Core plant phylogenetics & sequence CLI tools
+  - blast>=2.14
+  - hmmer>=3.3
+  - mafft>=7.520
+  - trimal>=1.4
+  - iqtree>=2.2.6
+  - fasttree>=2.1
+  - fastme>=2.1
+  - gffread>=0.12
+  - miniprot>=0.12
+  - cd-hit>=4.8
+  - seqkit>=2.6
+  - gotree>=0.4
+
+  # R publication-grade phylogenetic visualization stack
+  - r-base>=4.3
+  - bioconductor-ggtree
+  - bioconductor-ggtreeextra
+  - bioconductor-treeio
+  - r-ape
+  - r-phangorn
+  - r-tidytree
+  - r-ggplot2
+  - r-ggnewscale
+  - r-ggrepel
+  - r-aplot
+  - r-gggenes
+  - r-svglite
+  - r-ragg
+  - r-rcolorbrewer
+  - r-optparse
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-scales
+  - r-jsonlite

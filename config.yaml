@@ -1,0 +1,72 @@
+# plant phylogenetic trees (plant-phylogenetic-trees) V2.0 Configuration
+skill:
+  display_name: "plant phylogenetic trees"
+  id: "plant-phylogenetic-trees"
+  version: "2.0.0"
+
+environment:
+  wsl_distro: "Ubuntu"
+  conda_env: "plant_phylo"
+  cache_dir: "~/phylo_cache"
+  default_output_root: "/mnt/d/phylo_results"
+  default_threads: 8
+
+caches:
+  arabidopsis:
+    dir: "~/phylo_cache/arabidopsis"
+    proteome_fasta: "Araport11_pep_representative.faa"
+    symbol_table: "arabidopsis_symbols.tsv"
+    blast_db: "arabidopsis_rep"
+  pfam:
+    dir: "~/phylo_cache/pfam"
+    hmm_file: "Pfam-A.hmm"
+
+identification:
+  mode: "dual"                 # dual (BLASTP + At multi-query BLASTP + HMMER) | blast-only
+  at_benchmark_policy: "literature" # literature (use published At benchmark as baseline when provided) | skill | union
+  blast_evalue: 1.0e-5
+  hmm_evalue: 1.0e-5
+  hmm_use_cut_ga: true         # Use Pfam gathering threshold when available, fallback to hmm_evalue
+  min_domain_coverage: 0.60    # Minimum fraction of Pfam HMM model length covered
+  min_protein_length: 50       # Minimum AA length sanity filter
+  self_match_identity: 99.5    # % identity threshold to recognize Query already inside target genome
+  self_match_coverage: 98.0    # % coverage threshold for Query self-match
+  isoform_dedup: true
+  cdhit_identity: 0.99         # Applied only when no GFF3 and exact/near-duplicate copies remain
+
+alignment:
+  aligner: "mafft"             # mafft | muscle | clustalo
+  linsi_max_seqs: 200          # Use L-INS-i up to this many sequences; --auto above
+  trimal_mode: "automated1"    # automated1 | gappyout | gt05 | none
+  domain_only: false
+  min_trimmed_cols: 30
+
+tree:
+  method: "iqtree"             # iqtree | nj | fasttree
+  iqtree_model: "MFP"          # ModelFinder including Q.plant
+  iqtree_mset: "JTT,LG,WAG,VT,Q.plant"
+  ufboot: 1000
+  alrt: 1000
+  bnni: true
+  seed: 42
+  rooting: "midpoint"          # midpoint | mad | outgroup
+  min_taxa: 4
+  clade_support_threshold: 80.0
+
+visualization:
+  rect_max_tips: 20            # <= 20 tips: rectangular rooted tree; > 20 tips: circular/fan rooted tree
+  palette: "nature"            # nature | morandi | okabe-ito | pastel
+  support_metric: "ufboot"     # ufboot | both
+  bootstrap_min_display: 50    # Show numeric bootstrap values >= this threshold on trees
+  bootstrap_position: "branch_midpoint" # Place bootstrap labels at exact midpoint of each branch
+  bootstrap_alpha: 0.70        # Font opacity (alpha) for bootstrap labels on trees
+  rooted_clade_bg_uniform_inner_outer: true # Align both inner (x=0) and outer edges of all clade background blocks on rooted trees
+  unrooted_clade_bg_sectors: false          # Keep unrooted trees clean (branch-colored, no sector background)
+  dpi: 300
+  generate_unrooted: true
+  generate_tree1_domains: true
+  colors:
+    target_species: "#2E86AB"
+    arabidopsis: "#52B788"
+    query: "#E63946"
+    outgroup: "#6C757D"

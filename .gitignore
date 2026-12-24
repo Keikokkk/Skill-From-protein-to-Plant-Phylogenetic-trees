@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+.Rhistory
+.RData
+.Rproj.user/
